@@ -1,0 +1,80 @@
+# SoilSure – Module 1: Soil Calibration
+
+## 1. Overview
+
+Module 1 is a standalone Python-based soil sensor calibration system.
+
+It processes simulated raw readings from four soil sensors:
+- pH
+- Electrical Conductivity (EC)
+- Soil Moisture
+- Temperature
+
+The module converts raw sensor readings into calibrated measurements using predefined reference values and mathematical calibration techniques.
+
+## 2. Technology Stack
+
+- Python 3
+- Python Standard Library
+- `unittest` for testing
+
+No external libraries or hardware communication are required.
+
+## 3. Project Structure
+
+```text
+Calibration/
+├── calibration.py
+├── calibration_config.py
+├── test_calibration.py
+└── README.md
+```
+
+## 4. Calibration Methods
+
+| Sensor | Calibration Method |
+|---|---|
+| pH | Piecewise linear interpolation |
+| EC | Linear calibration |
+| Soil Moisture | Dry-wet reference mapping |
+| Temperature | Reference-based offset correction |
+
+## 5. Execution
+
+Run the calibration program:
+
+```bash
+python calibration.py
+```
+
+The program uses simulated input readings and displays raw measurements, calibrated measurements, and metadata.
+
+## 6. Testing
+
+Execute the unit and integration tests:
+
+```bash
+python -m unittest test_calibration.py -v
+```
+
+The tests verify input validation, calibration calculations, sensor limits, and integrated output.
+
+## 7. Output Structure
+
+The calibration pipeline returns three sections:
+
+- `raw_measurements`: Original sensor readings.
+- `calibrated_measurements`: Processed sensor readings.
+- `metadata`: Calibration version, mode, and execution status.
+
+## 8. Limitations
+
+- All sensor readings and calibration references are simulated.
+- Calibration values must be replaced with actual sensor-specific reference measurements before hardware deployment.
+- Soil moisture percentage is a relative sensor-based estimate, not laboratory-measured volumetric water content.
+- Temperature calibration currently uses a fixed offset.
+- No hardware communication, database, or external API is implemented.
+
+## 9. Module Status
+
+Module 1 is a standalone calibration prototype. It is designed to provide calibrated soil measurements for subsequent SoilSure processing modules.

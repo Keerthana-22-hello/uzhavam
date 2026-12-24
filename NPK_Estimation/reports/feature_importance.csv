@@ -1,0 +1,13 @@
+Target,Feature,Importance
+N(mg/kg),PH,0.02552052764542084
+N(mg/kg),Temperature (℃),0.05509890829566658
+N(mg/kg),conductivity(us/cm),0.8702046327060885
+N(mg/kg),humidity(%),0.0491759313528241
+P(mg/kg),PH,0.012868306110525713
+P(mg/kg),Temperature (℃),0.03842412711864987
+P(mg/kg),conductivity(us/cm),0.9175435575845697
+P(mg/kg),humidity(%),0.031164009186254765
+K(mg/kg),PH,0.013263154894271064
+K(mg/kg),Temperature (℃),0.0372694006267156
+K(mg/kg),conductivity(us/cm),0.920129002850112
+K(mg/kg),humidity(%),0.029338441628901347

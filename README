@@ -1,0 +1,335 @@
+# 🌱 SoilSure — Intelligent Soil Analysis and Crop Recommendation System
+
+**An AI-powered smart agriculture solution for soil analysis, nutrient estimation and crop recommendation.**
+
+<p align="center">
+  <strong>Smart Soil Analysis | Machine Learning | Precision Agriculture</strong>
+</p>
+
+---
+
+## 1. Overview
+
+SoilSure is an intelligent agriculture solution designed to assist farmers and agricultural stakeholders in understanding soil conditions and identifying suitable crops through sensor-based analysis and machine learning.
+
+The system combines sensor calibration, nutrient prediction and crop recommendation into three independent software modules. Each module addresses a specific stage of soil analysis and agricultural decision support.
+
+SoilSure aims to transform soil parameters into meaningful insights that can support informed agricultural decisions.
+
+**The project is currently under active development.**
+
+## 2. Objectives
+
+- Develop a reliable soil parameter calibration mechanism.
+- Estimate essential soil nutrients using machine learning.
+- Recommend suitable crops based on soil and environmental conditions.
+- Explore lightweight machine learning models suitable for independent deployment.
+- Establish a modular and extensible architecture for smart agriculture applications.
+
+## 3. System Architecture
+
+SoilSure is organized into three independent modules.
+
+```text
+                    SOILSURE
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+      MODULE 1     MODULE 2A     MODULE 2B
+          |            |            |
+     Calibration   NPK Prediction   Crop
+       Module        Module       Recommendation
+          |            |            |
+          v            v            v
+      Calibrated    N, P, K       Suitable Crop
+      Soil Data    Estimation     Classification
+```
+
+Each module has its own source code, processing logic and evaluation workflow.
+
+---
+
+## 4. Modules
+
+### Module 1 — Soil Sensor Calibration
+
+**Purpose:** Process raw soil sensor measurements and obtain calibrated soil parameters.
+
+The calibration module implements correction and validation mechanisms for sensor measurements.
+
+**Parameters handled:**
+- Soil pH
+- Electrical Conductivity (EC)
+- Soil Moisture
+- Temperature
+
+**Key functionalities:**
+- Raw sensor input validation.
+- Sensor-specific calibration.
+- Reference-point-based correction.
+- Calibrated value generation.
+- Input boundary validation.
+- Calibration and validation testing.
+- Standardized output generation.
+
+**Implementation:** Python
+
+---
+
+### Module 2A — NPK Prediction
+
+**Purpose:** Estimate essential soil nutrients using available soil measurements.
+
+The NPK prediction module applies supervised machine learning regression techniques to estimate the concentration of three primary macronutrients.
+
+**Input parameters:**
+- Soil pH
+- Temperature
+- Electrical Conductivity
+- Humidity
+
+**Predicted parameters:**
+- Nitrogen (N)
+- Phosphorus (P)
+- Potassium (K)
+
+**Machine learning algorithms evaluated:**
+- Decision Tree Regressor
+- Random Forest Regressor
+- Extra Trees Regressor
+
+**Key functionalities:**
+- Dataset inspection and preprocessing.
+- Multi-output nutrient estimation.
+- Model comparison.
+- Regression performance evaluation.
+- Model serialization for independent prediction.
+
+**Evaluation metrics:**
+- Mean Absolute Error (MAE)
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+- R² Score
+
+---
+
+### Module 2B — Crop Recommendation
+
+**Purpose:** Identify suitable crop categories using soil nutrient and environmental parameters.
+
+This module uses supervised machine learning classification to recommend a crop based on seven input features.
+
+**Input parameters:**
+
+| Parameter | Description |
+|---|---|
+| N | Nitrogen |
+| P | Phosphorus |
+| K | Potassium |
+| Temperature | Ambient temperature |
+| Humidity | Relative atmospheric humidity |
+| pH | Soil pH |
+| Rainfall | Precipitation |
+
+**Dataset specifications:**
+
+| Property | Details |
+|---|---|
+| Dataset size | 2,200 records |
+| Input features | 7 |
+| Target variable | Crop label |
+| Crop categories | 22 |
+| Records per crop | 100 |
+| Missing values | 0 |
+
+**Crop categories:**
+
+Apple, Banana, Blackgram, Chickpea, Coconut, Coffee, Cotton, Grapes, Jute, Kidney Beans, Lentil, Maize, Mango, Moth Beans, Mung Bean, Muskmelon, Orange, Papaya, Pigeon Peas, Pomegranate, Rice and Watermelon.
+
+**Machine learning algorithms evaluated:**
+- Decision Tree Classifier
+- Random Forest Classifier
+- Extra Trees Classifier
+
+**Baseline evaluation results:**
+
+| Model | Cross-validation Accuracy | Test Accuracy |
+|---|---:|---:|
+| Decision Tree | 98.52% | 97.95% |
+| Random Forest | 99.38% | 99.55% |
+| Extra Trees | 99.38% | 99.55% |
+
+**Evaluation methodology:**
+- 80:20 stratified train-test split.
+- Five-fold stratified cross-validation.
+- Accuracy, precision, recall and F1-score.
+- Confusion matrix analysis.
+- Impurity-based feature importance.
+- Permutation feature importance.
+
+**Feature importance analysis:**
+
+The baseline feature analysis identifies humidity, rainfall and potassium as important predictive features.
+
+---
+
+## 5. Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python 3 |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn |
+| Model Evaluation | Scikit-learn Metrics |
+| Model Storage | Joblib / Pickle |
+| Dataset Format | CSV |
+| Development Environment | Python Virtual Environment |
+| Testing | Python unittest |
+
+---
+
+## 6. Project Structure
+
+```text
+SoilSure/
+│
+├── Calibration/
+│   ├── src/
+│   ├── tests/
+│   └── calibration.py
+│
+├── NPK_Estimation/
+│   ├── dataset/
+│   ├── src/
+│   ├── models/
+│   ├── reports/
+│   └── tests/
+│
+├── Crop_Recommendation/
+│   ├── datasets/
+│   │   └── raw/
+│   │       └── Crop_Recommendation.csv
+│   │
+│   ├── src/
+│   │   ├── dataset_audit.py
+│   │   ├── model_baseline.py
+│   │   ├── feature_analysis.py
+│   │   └── feature_ablation.py
+│   │
+│   ├── models/
+│   ├── reports/
+│   └── tests/
+│
+└── README.md
+```
+
+*The structure represents the current modular organization and may evolve during development.*
+
+---
+
+## 7. Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later
+- pip package manager
+- Git
+
+### Create a virtual environment
+
+```bash
+python -m venv AI_ENV
+```
+
+Activate the environment on Windows:
+
+```powershell
+AI_ENV\Scripts\activate
+```
+
+### Install dependencies
+
+```bash
+pip install numpy pandas scikit-learn joblib
+```
+
+---
+
+## 8. Model Development Workflow
+
+The machine learning modules follow a structured development process:
+
+1. Dataset selection and inspection.
+2. Data quality verification.
+3. Feature and target identification.
+4. Training and testing data separation.
+5. Baseline model development.
+6. Cross-validation.
+7. Performance comparison.
+8. Feature importance analysis.
+9. Hyperparameter optimization.
+10. Model validation and serialization.
+
+This workflow supports reproducible experimentation and systematic model development.
+
+---
+
+## 9. Current Development Status
+
+**Project status: Under Active Development**
+
+| Component | Current status |
+|---|---|
+| Sensor Calibration | Core implementation and testing completed |
+| NPK Prediction | Baseline model development and evaluation completed |
+| Crop Recommendation | Baseline model development and feature analysis completed |
+| Model Optimization | In progress |
+| Independent Prediction Modules | In development |
+| Overall System Integration | Planned |
+
+The project is being developed incrementally, with each module maintained independently.
+
+---
+
+## 10. Future Enhancements
+
+- Advanced sensor calibration and hardware validation.
+- Improved nutrient estimation models.
+- Hyperparameter optimization.
+- Feature selection and model compression.
+- Independent prediction interfaces.
+- Crop-specific fertilizer recommendation.
+- Expanded agricultural datasets.
+- Integration with ESP32-based soil monitoring hardware.
+- Unified SoilSure application interface.
+- Field-level testing and validation.
+
+---
+
+## 11. Research and Development Approach
+
+SoilSure follows a modular, data-driven development approach.
+
+The project emphasizes:
+
+- Independent module development.
+- Transparent machine learning workflows.
+- Quantitative model evaluation.
+- Reproducible experiments.
+- Lightweight model deployment.
+- Extensibility for future agricultural applications.
+
+---
+
+## 12. Project Vision
+
+SoilSure aims to make soil analysis more accessible by combining sensor technology and machine learning into an intelligent agricultural decision-support system.
+
+By transforming soil measurements into nutrient estimates and crop recommendations, SoilSure seeks to contribute towards data-driven farming and precision agriculture.
+
+**SoilSure — Understand Your Soil. Make Smarter Farming Decisions.**
+
+---
+
+*Developed as an ongoing smart agriculture and machine learning project.*

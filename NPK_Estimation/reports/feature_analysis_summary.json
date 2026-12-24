@@ -1,0 +1,123 @@
+{
+    "dataset_rows": 10429,
+    "input_features": [
+        "PH",
+        "Temperature (\u2103)",
+        "conductivity(us/cm)",
+        "humidity(%)"
+    ],
+    "target_variables": [
+        "N(mg/kg)",
+        "P(mg/kg)",
+        "K(mg/kg)"
+    ],
+    "missing_values": {
+        "PH": 0,
+        "Temperature (\u2103)": 0,
+        "conductivity(us/cm)": 0,
+        "humidity(%)": 0,
+        "N(mg/kg)": 0,
+        "P(mg/kg)": 0,
+        "K(mg/kg)": 0
+    },
+    "target_statistics": {
+        "N(mg/kg)": {
+            "count": 10429.0,
+            "mean": 82.64455844280371,
+            "std": 46.71526048629731,
+            "min": 1.0,
+            "25%": 28.0,
+            "50%": 109.0,
+            "75%": 120.0,
+            "max": 145.0
+        },
+        "P(mg/kg)": {
+            "count": 10429.0,
+            "mean": 220.3018793748202,
+            "std": 99.42555625872818,
+            "min": 31.0,
+            "25%": 109.8,
+            "50%": 283.0,
+            "75%": 301.0,
+            "max": 359.0
+        },
+        "K(mg/kg)": {
+            "count": 10429.0,
+            "mean": 213.48075558538687,
+            "std": 100.09362122502712,
+            "min": 24.0,
+            "25%": 101.0,
+            "50%": 277.0,
+            "75%": 295.0,
+            "max": 354.0
+        }
+    },
+    "feature_importance": {
+        "N(mg/kg)": [
+            {
+                "Target": "N(mg/kg)",
+                "Feature": "conductivity(us/cm)",
+                "Importance": 0.8702046327060885
+            },
+            {
+                "Target": "N(mg/kg)",
+                "Feature": "Temperature (\u2103)",
+                "Importance": 0.05509890829566658
+            },
+            {
+                "Target": "N(mg/kg)",
+                "Feature": "humidity(%)",
+                "Importance": 0.0491759313528241
+            },
+            {
+                "Target": "N(mg/kg)",
+                "Feature": "PH",
+                "Importance": 0.02552052764542084
+            }
+        ],
+        "P(mg/kg)": [
+            {
+                "Target": "P(mg/kg)",
+                "Feature": "conductivity(us/cm)",
+                "Importance": 0.9175435575845697
+            },
+            {
+                "Target": "P(mg/kg)",
+                "Feature": "Temperature (\u2103)",
+                "Importance": 0.03842412711864987
+            },
+            {
+                "Target": "P(mg/kg)",
+                "Feature": "humidity(%)",
+                "Importance": 0.031164009186254765
+            },
+            {
+                "Target": "P(mg/kg)",
+                "Feature": "PH",
+                "Importance": 0.012868306110525713
+            }
+        ],
+        "K(mg/kg)": [
+            {
+                "Target": "K(mg/kg)",
+                "Feature": "conductivity(us/cm)",
+                "Importance": 0.920129002850112
+            },
+            {
+                "Target": "K(mg/kg)",
+                "Feature": "Temperature (\u2103)",
+                "Importance": 0.0372694006267156
+            },
+            {
+                "Target": "K(mg/kg)",
+                "Feature": "humidity(%)",
+                "Importance": 0.029338441628901347
+            },
+            {
+                "Target": "K(mg/kg)",
+                "Feature": "PH",
+                "Importance": 0.013263154894271064
+            }
+        ]
+    }
+}
